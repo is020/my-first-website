@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			body {
+				background: url(img/mobg4.jpg) no-repeat fixed;
+				background-size: 100%;
+				background-size: cover;
+				font-family: "幼圆";
+				font-size: 22px;
+				color: #aaffff;
+			}
+			.content {
+				width: 300px;
+				position: absolute;
+				top: 50px;
+				left: 42px;
+			}
+			span {
+				font-size: 16px;
+				color: #ffc2c3;
+			}
+			a{
+				text-decoration: none;
+				color: #a4ecff;
+				border: 2px solid;
+				border-radius: 5px;
+				position: absolute;
+				right: 10%;
+			}
+			#qs {
+				font-size: 42px;
+				color: #a4ecff;
+				position: relative;
+			}
+			#totlnum{
+				position: fixed;
+				bottom: 170px;
+			}
+			img{
+				width: 70%;
+				position: fixed;
+				top: 185px;
+				left: 15%;
+				border-radius: 15px;
+			}
+		</style>
+	</head>
+	<body>
+		<EMBED src="img/MP3/yanhuo.mp3" width=0 height=0 type="audio/mpeg" loop="true" autostart="true" volume="0"></EMBED>
+		<div class="content">
+			<!-- <h1 id="q1">一、单选题</h1> -->
+			<br><br><br><strong><span id="qs">一、单选题<br><br><br></span></strong>
+			<!-- <a href="javascript:next()">确定</a><br> -->
+		
+			<div>
+				<b>1、海洋的平均深度为？</b><br>
+				<input type="radio" name="mych0" value="1" />A、4公里<br>
+				<input type="radio" name="mych0" value="0" />B、5公里<br>
+				<input type="radio" name="mych0" value="0" />C、6公里<br>
+				<input type="radio" name="mych0" value="0" />D、7公里<br>
+				<input type="submit" value="提交" onclick="mychk(0)" name="mybtn">
+				<a href="javascript:next()">下一道</a><br>
+				<span name="ans"></span>
+			</div>
+			<!-- <hr> -->
+			<div>
+				<b>2、我们吸进的氧气中来自大海的占比是？</b><br>
+				<input type="radio" name="mych1" value="0" /><label value="A">A、50%</label><br>
+				<input type="radio" name="mych1" value="0" /><label value="B">B、60%</label><br>
+				<input type="radio" name="mych1" value="1" /><label value="C">C、70%</label><br>
+				<input type="radio" name="mych1" value="0" /><label value="D">D、80%</label><br>
+				<input type="submit" value="提交" onclick="mychk(1)" name="mybtn">
+				<a href="javascript:next()">下一道</a><br>
+				<span name="ans"></span>
+			</div>
+			<!-- <hr> -->
+			<div>
+				<b>3、全世界的海洋总共有多达2千万公吨的黄金。</b><br>
+				<input type="radio" name="mych2" value="1" />A、正确<br>
+				<input type="radio" name="mych2" value="0" />B、错误<br>
+				<input type="submit" value="提交" onclick="mychk(2)" name="mybtn">
+				<a href="javascript:next()">下一道</a><br>
+				<span name="ans"></span>
+			</div>
+			<!-- <hr> -->
+			<div>
+				<b>4、全世界有71%的面积被海洋覆蓋。</b><br>
+				<input type="radio" name="mych3" value="1" />A、正确<br>
+				<input type="radio" name="mych3" value="0" />B、错误<br>
+				<input type="submit" value="提交" onclick="mychk(3)" name="mybtn" />
+				<a href="javascript:next()">下一道</a><br>
+				<span name="ans"></span>
+			</div>
+			<br>
+			<!-- <h1 id="q2">二、多选题</h1>	 -->
+			<br><br><br><strong><span id="qs"></span></strong>
+			<div>
+				<b>1、下列有哪些被称为深海生命的绿洲？</b><br>
+				<input type="checkbox" name="mych4" value="0" />A、珊瑚礁<br>
+				<input type="checkbox" name="mych4" value="1" />B、热液<br>
+				<input type="checkbox" name="mych4" value="1" />C、鲸落<br>
+				<input type="checkbox" name="mych4" value="0" />D、海藻群<br>
+				<input type="checkbox" name="mych4" value="1" />E、冷泉<br>
+				<input type="checkbox" name="mych4" value="0" />F、鱼群<br>
+				<input type="submit" value="提交" onclick="mychk(4,3)" name="mybtn">
+				<a href="javascript:next()">下一道</a><br>
+				<span name="ans"></span>
+			</div>
+			<!-- <hr> -->
+			<div>
+				<b>2、在罗盘被发明以前，维京人都靠什么来导航？</b><br>
+				<input type="checkbox" name="mych5" value="1" />A、鲸鱼<br>
+				<input type="checkbox" name="mych5" value="0" />B、海豚<br>
+				<input type="checkbox" name="mych5" value="0" />C、螃蟹<br>
+				<input type="checkbox" name="mych5" value="1" />D、星星<br>
+				<input type="checkbox" name="mych5" value="1" />E、鸟<br>
+				<input type="checkbox" name="mych5" value="0" />F、海水<br>
+				<input type="submit" value="提交" onclick="mychk(5,3)" name="mybtn">
+				<!-- <form action="grade.html"></form> -->
+				<a href="ip.html">确定</a><br>
+				<span name="ans"></span>
+			</div>
+		
+			<span id="totlnum"></span>
+			<br><br><br>
+		</div>
+		<!-- <img src="img/gif11.gif" id="p2" alt="">
+		<img src="img/gif21.gif" id="p1" alt="">
+		<img src="img/gif31.gif" id="p3" alt=""> -->
+		<span id="grade"></span>
+		
+		
+		<script>
+			var chooses = document.querySelectorAll(".content>div");
+			var count = 0;
+			chooses[1].style.display = "none";
+			chooses[2].style.display = "none";
+			chooses[3].style.display = "none";
+			chooses[4].style.display = "none";
+			chooses[5].style.display = "none";
+		
+			function next() {
+				chooses[count].style.display = "none";
+				count++;
+				chooses[count].style.display = "block";
+				if (count > 3) document.getElementById("qs").innerHTML = "二、多选题";
+			}
+		
+			var mybtn = document.getElementsByName("mybtn");
+			var ans = document.getElementsByName("ans");
+			var single_num = 0;
+			var mult_num = 0;
+			function mychk(n, m = 1) {
+				var js = 0;
+				var myar = document.getElementsByName("mych" + n);
+				for (var i = 0; i < myar.length; ++i) {
+					if (myar[i].checked) {
+						if (myar[i].value == "1") {
+							js++;
+						} else {
+							js--;
+						}
+					}
+					// if(i==myar.length) content.style.display="none";
+				}
+		
+				if (js == m) {
+					if (m == 1)
+						single_num++;
+					else
+						mult_num++;
+					ans[n].innerHTML = "你答对啦";
+				} else {
+					ans[n].innerHTML = "你答错啦";
+				}
+				mybtn[n].disabled = true;
+				document.getElementById("totlnum").innerHTML = "现在的得分是：" + (single_num * 1 + mult_num * 3) + "分";
+			}
+			
+		</script>
+	</body>
+</html>

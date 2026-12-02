@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			body{
+				background-image: url(img/mobg3.jpg) ;
+				background-size: cover;				
+				/* background-color: rgb(255,255, 255); */
+			}
+			#bt{
+					animation: music 4s linear infinite;					
+					position: fixed;
+					right: 7px;
+					top: -8px;
+					width: 30px;
+				}	
+			@keyframes music {
+				0% {
+					transform: rotate(0deg);
+				}
+						
+				100% {
+					transform: rotate(360deg);
+				}}	
+			.water{
+				height: 620px;
+				width: 350px;
+				left: -9px;
+				z-index: 1;
+				position: absolute;
+				animation: water linear 3s both;	
+				top: 700px;
+				overflow: hidden;
+			}
+			@keyframes water{
+				0%{
+					opacity: 0;
+					top: 650px;
+				}
+				80%{
+					opacity: 1;
+					top: -90px;
+				}
+				100%{
+					opacity: 0;
+					top: -50px;
+					z-index: -1;
+				}
+			}
+			div{
+				animation: div 5s;
+			}
+			@keyframes div{
+				0%{
+					opacity: 0;
+				}
+				60%{
+					opacity: 0;
+				}
+				100%{
+					opacity: 1;
+				}
+			}
+			#div{
+				width: 300px;
+				height: 320px;
+				position: absolute;
+				top: 110px;
+				left: 37px;
+				/* background-color: aliceblue; */
+					line-height: 30px;
+					text-align: left;
+					font-size: 23px;
+	/* 				border-top: 1px solid rgba(0, 0, 0, 0.5);
+					border-bottom: 1px solid rgba(0, 0, 0, 0.7); */
+					padding-top: 2%;
+					overflow: hidden;			
+			}
+			img{
+				width: 270px;
+				margin: 15px;
+				margin-top: 20px;
+			}
+			p{
+				color: #4c6394;
+			}
+			p,img{
+				margin: 22px;
+				animation: flow 80s cubic-bezier(.50, .24, .47, .45);
+			}
+			@keyframes flow {
+				from {
+					transform: translateY(0px);
+				}			
+				to {
+					transform: translateY(-2900px);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a href="direct.html"><img src="img/return1.png" style="width: 20px; position: absolute;top:-5px; animation:none;"></a>
+		<img src="img/bbsoup1.png" class="water" alt="">
+		<div style="display: block;position: fixed;top: 2%;" id="yy">
+			<img src="img/music.png" alt="" id="bt" style="width: 12%;">
+			<audio src="css/music1.28.mp3" id="myaudio" controls="controls" autoplay="autoplay" loop="ture" hidden="true"></audio>
+		</div>
+		<div id="div">
+			<div>
+				<br><br><br><br>
+				<p>海洋的平均深度为4公里。</p>
+				<img src="img/pc2.jpg" alt="">
+			</div>
+			<div>
+				<p>只要有办法吸收浪潮产生的动能的0.1%，就足以供应全球能源需求的5倍。</p>
+				<img src="img/pc3.jpg" alt="">
+			</div>
+			<div>
+				<p>1992年一共有将近3万只橡皮小鸭遗失在大海里，直到今天都还有几只被冲上岸。</p>
+				<img src="img/pc4.jpg" alt="">
+			</div>
+			<div>
+				<p>加拿大纽芬兰一带的大西洋海水有时候会冻结，让人们可以在海面玩曲棍球。</p>
+				<img src="img/pc7.jpg" alt="">
+			</div>
+			<div>
+				<p>我们吸进的氧气有70%来自大海。</p>
+				<img src="img/pc9.jpg" alt="">
+			</div>
+			<div>
+				<p>百慕达三角洲的坠机、沉船数并没有比世界上其他海域还多。</p>
+				<img src="img/pc12.jpg" alt="">
+			</div>
+			<div>
+				<p> 每年都有1万个海运货柜遗失在大海里。其中有10%装有化学物质。</p>
+				<img src="img/pc13.jpg" alt="">
+			</div>
+			<div>
+				<p>再过30年，海洋里的塑胶垃圾数量将超越鱼只。</p>
+				<img src="img/pc16.jpg" alt="">
+			</div>
+		</div>
+		
+		<script>
+			var bt = document.getElementById('bt');
+			var audio = document.getElementById('myaudio');
+			var tag = true;
+			document.addEventListener('DOMContentLoaded',function(){
+				function audioAutoPlay(){
+					audio.play();
+					document.addEventListener("weixinJSBridgeReady",function(){
+						audio.play();
+					},false);
+				}
+				audioAutoPlay();
+			})					
+							
+			setTimeout(function() {
+				audio.play();
+			},0);
+			bt.onclick = function() {
+				if (tag) {
+					audio.play();
+					tag = false;
+					bt.style.webkitAnimationPlayState = "running";
+					
+				} else {
+					audio.pause();
+					tag = true;
+					bt.style.webkitAnimationPlayState = "paused";
+				}
+			}
+		</script>
+	</body>
+</html>

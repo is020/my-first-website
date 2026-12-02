@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			body{
+				background-image: url(img/mobg4.jpg) ;
+				background-size: cover;
+				font-family: "骞煎渾";
+			}
+			
+			.rabt {
+				width: 70%;
+				position: relative;
+				top: 165px;
+				left: 15%;
+				border-radius: 15px;
+			}
+			
+			h1 {
+				position: fixed;
+				top: 430px;
+				left: 16%;
+				color: #aaffff;
+			}
+			
+			/* @keyframes sc{
+				from{
+					transform: scale(0.8);
+				}
+				to{
+					transform: scale(1);
+				}
+			} */
+			.restart{
+				text-decoration: none;
+				color: #b36758;
+				font-size: 23px;
+				padding: 2px;
+				border: 3px solid;
+				border-radius: 5px;
+				position: absolute;
+				right: 15%;
+				top: 478px;
+			}
+		</style>
+	</head>
+	<body>
+		<a href="direct.html"><img src="img/return1.png" style="width: 25px; position: fixed;top:52px;left: 40px;"></a>
+		<img src="img/gif11.gif" alt="" class="rabt">
+		<h1>鍠滄彁馃挵<span id="num"></span>*10锛侊紒</h1><br>
+		<a href="io.html" class="restart"><strong>閲嶆柊鎸戞垬</strong></a>
+		<script>
+			var naid = localStorage.getItem("key");
+			document.write(naid);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			body{
+				background-image: url(img/mobg3.jpg);
+				background-size: cover;
+			}
+			
+		
+				.water{
+					width: 352px;
+					height: 620px;
+					left: 12px;
+					z-index: 1;
+					position: absolute;
+					animation: water linear 3s both;	
+					/* top: 700px; */
+					overflow: hidden;
+				}
+				@keyframes water{
+					0%{
+						opacity: 0;
+						top: 650px;
+					}
+					80%{
+						opacity: 1;
+						top: -90px;
+					}
+					100%{
+						opacity: 0;
+						z-index: -1;
+						top: -50px;
+					}
+				}
+				
+				nav {
+					width: 100px;
+				}			
+				li{
+					list-style: none;
+					/* text-decoration: none; */
+					height: 50px;
+					line-height: 50px;
+					/* border-radius: 15px; */
+					/* background-color: aliceblue; */
+					overflow: hidden;
+				}
+				a{
+					color: white;
+					text-decoration: none;
+					padding: 0px 20px;
+					display: block;
+					font-size: 22px;
+					font-family: "幼圆";
+				}
+				#list{
+					background-color: aliceblue;
+					width: 290px;
+					position:absolute; 
+					top:120px;
+					left: 44px;
+					border-radius: 15px;
+					animation: list 5s;
+					}
+				
+					@keyframes list{
+						0%{
+							opacity: 0;
+						}
+						60%{
+							opacity: 0;
+						}
+						100%{
+							opacity: 1;
+						}
+					}
+				.list{
+					background-color: rgba(6, 77, 143, 1.0);
+				}
+				li:nth-of-type(6n+1){
+					opacity: 0.2;
+					border-top-left-radius: 15px;
+					border-top-right-radius: 15px;
+				}
+				li:nth-of-type(6n+2){
+					opacity: 0.4;
+				}
+				li:nth-of-type(6n+3){
+					opacity: 0.6;
+				}
+				li:nth-of-type(6n+4){
+					opacity: 0.8;
+				}
+				li:nth-of-type(6n+5){
+					opacity: 0.9;
+				}
+				li:nth-of-type(6n+6){
+					border-bottom-left-radius: 15px;
+					border-bottom-right-radius: 15px;
+				}
+		</style>
+	</head>
+	<body>
+		<img src="img/bbsoup1.png" class="water" alt="">
+		<EMBED src="css/ocean5s.mp3" hidden="true" type="audio/mpeg" controls="controls" loop="false" ></EMBED>
+		
+		<!-- <audio src="css/music1.28.mp3" id="myaudio" controls="controls" autoplay="autoplay" loop="ture" hidden="true"></audio> -->
+		<!-- <audio src="css/ocean5s.mp3"></audio> -->
+		<!-- <audio src="css/ocean5s.mp3" id="myaudio" controls="controls" autoplay="autoplay" loop="false" hidden="true"></audio> -->
+		<div id="list">
+			<ul>
+			<li class="list"><a href="geography.html"><span>海洋地理</span></a></li>
+			<li class="list"><a href="biography.html"><span>趣味海洋</span></a></li>
+			<li class="list"><a href="introduce.html"><span>海洋生物</span></a></li>
+			<li class="list"><a href="question.html"><span>快问快答</span></a></li>
+			<li class="list"><a href="game.html"><span>拯救海洋</span></a></li>
+			<li class="list"><a href="thank.html"><span>致谢</span></a></li>
+		</ul>
+		</div>
+		
+		<script>
+			
+		</script>
+	</body>
+</html>

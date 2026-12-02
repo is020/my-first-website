@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			body{
+				background-image: url(img/mobg5.jpg);
+				background-size: cover;
+			}
+			#myVideo {
+				width: 300px;
+				border-radius: 5px;
+				position: fixed;
+				left: 35px;
+				top: 110px;
+			}
+			.content{
+				position: absolute;
+				left: 39px;
+				top: 100px;
+			}
+			button{
+				border-radius: 5px;
+				color: white;
+				background-color: #bdbd8c;
+				border: 2px solid #ffffff;
+			}
+			.button{
+				position: fixed;
+				top: 355px;
+				left: 22px;
+			}
+			.else{
+				position: fixed;
+				top: 390px;
+				left: 42%;
+				/* text-decoration: none; */
+				color: #a3b285;
+			}
+		</style>
+	</head>
+	<body>
+		<a href="direct.html"><img src="img/return2.png" style="width: 25px; position: fixed;top:50px;left: 30px;"></a>
+		<div class="content">
+			<video id="myVideo" width="" controls>
+				<source src="css/video.mp4" type="video/mp4" />
+				您的浏览器不支持video标签
+			</video>
+			<br>
+			<div class="button">
+			<button id="playPause" onclick="playPause();">播放</button>
+			<button id="playPaus"onclick="goBack(5);">快进5秒</button>
+			<button id="playPau"onclick="goBack(-5);">快退5秒</button>
+			<button id="playPa"onclick="volume(0.1);">音量+</button>
+			<button id="playP"onclick="volume(-0.1);">音量-</button>
+			<button id="play"id="isMuted" onclick="isMuted();">静音</button>
+			</div>
+			
+		</div>
+		<a href="introduce.html" class="else">了解更多!</a>
+		
+		<script>
+			var myVideo = document.getElementById("myVideo");
+			function playPause()
+			{
+			    var ppButton=document.getElementById("playPause");
+			    if (myVideo.paused){
+			        myVideo.play();
+			        ppButton.innerHTML="暂停";
+			    }
+			    else{
+			        myVideo.pause();
+			        ppButton.innerHTML="播放";
+			    }
+			}
+			function goBack(val){
+			    myVideo.currentTime += val;
+			}
+			function volume(val){
+			        myVideo.volume+=val;
+			}
+			function isMuted(){
+			    var imButton=document.getElementById("isMuted");
+			    if (myVideo.muted){
+			        myVideo.muted=false;
+			        imButton.innerHTML="声音";
+			    }
+			    else{
+			        myVideo.muted=true;
+			        imButton.innerHTML="静音";
+			    }
+			}
+		</script>
+	</body>
+</html>

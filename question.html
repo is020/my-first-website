@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			input {
+				margin: 2px;
+				border-radius: 2px;
+				border: 2px #45776e solid;
+				border-radius: 4px;
+			}
+
+			img {
+				width: 30px;
+				top: -48px;
+				left: 196px;
+				position: relative;
+			}
+
+			div {
+				position: absolute;
+				top: 15%;
+				left: 19%;
+			}
+
+			h1 {
+				text-align: center;
+				color: #dbedff;
+			}
+			h4 {
+				position: relative;
+				color: #d2ecff;
+			}
+
+			body {
+				background: url(img/mobg4.jpg)no-repeat;
+				background-size: cover;
+				font-family: "幼圆";
+			}		
+
+			.sub {
+				position: absolute;
+				top: 122px;
+				left: 18%;
+				width: 149px;
+				height: 62px;
+				font-size: 26px;
+				font-family: "showcard gothic";
+				background-color: #90abc8;
+				color: white;
+				border: #fbf9f1 6px solid;
+				border-radius: 5px;
+				animation: sc 1s ease-in-out both;
+			}
+
+			.pswd {
+				display: block;
+				position: relative;
+				left: 0px;
+			}
+
+			@keyframes sc {
+				from {
+					transform: scale(0.8);
+					opacity: 0;
+				}
+
+				to {
+					transform: scale(1);
+					opacity: 1;
+				}
+			}
+			.n1,.n3,.n5{
+				
+				animation: left 0.8s both;
+			}
+			.n2,.n4{
+				animation: right 0.8s both;
+			}
+			@keyframes left{
+				from{
+					opacity: 0;
+					left: -100px;
+				}
+				to{
+					opacity: 1;
+					left: 0px;
+				}
+			}
+			@keyframes right{
+				from{
+					opacity: 0;
+					right: -100px;
+				}
+				to{
+					opacity: 1;
+					right: 0px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<a href="direct.html"><img src="img/return1.png" style="width: 20px; position: absolute;top:55px; left: 40px; animation:none;"></a>
+		<div id="">
+
+			<h1>答 <div id="nbsp"></div>题 <div id="nbsp"></div>挑 <div id="nbsp"></div>战</h1>
+			<h4 class="n1">姓名： <input type="text" name="" id="myname" value="" required></h4>
+
+			<div class="pswd">
+				<h4 class="n2">密码： <input id="pwd" type="password"></h4>
+				<label for="pwd">
+					<img src="img/close.png" alt="" id="eye" onclick="show()">
+				</label>
+			</div>
+
+			<div style="position: relative;top:-55px;left: 0px;">
+				<h4 class="n3">性别：
+					<input type="radio" name="sex" value="male">男
+					<input type="radio" name="sex" value="female">女
+					<input type="radio" name="sex" value="none">保密
+				</h4>
+				<!-- <h4>邮箱：<input type="text" pattern="1[3,]"></h4> -->
+				<h4 class="n4">省份：<input type="email" value="广东省"></h4>
+				<h4 class="n5">地区：
+					<select>
+						<option>佛山市</option>
+						<option>广州市</option>
+						<option>揭阳市</option>
+						<option>肇庆市</option>
+						<option>云浮市</option>
+						<option>潮州市</option>
+						<option>江门市</option>
+						<option>湛江市</option>
+						<option>韶关市</option>
+						<option>清远市</option>
+						<option>深圳市</option>
+						<option>珠海市</option>
+						<option>茂名市</option>
+						<option>东莞市</option>
+						<option>梅州市</option>
+						<option>中山市</option>
+						<option>汕尾市</option>
+						<option>河源市</option>
+						<option>汕头市</option>
+						<option>惠州市</option>
+						<option>阳江市</option>
+					</select>
+				</h4>
+				<!-- <form action="ip.html"> --><input type="submit" class="sub"  onclick="getname()" value="Let's  go!"><!-- </form> -->
+			</div>
+
+		</div>
+
+		<script>
+			var eye = document.getElementById('eye');
+			var pwd = document.getElementById('pwd');
+
+			var flag = 0;
+
+			function show() {
+				if (flag == 0) {
+					pwd.type = 'text';
+					eye.src = 'img/open.png';
+					flag = 1;
+				} else {
+					pwd.type = 'password';
+					eye.src = 'img/close.png';
+					flag = 0;
+				}
+			}
+
+			
+			function getname()
+			{
+				var name=document.getElementById('myname').value;
+				console.log(name)
+				localStorage.setItem("key",name);
+				window.location.href='io.html';
+			}
+		</script>
+	</body>
+</html>

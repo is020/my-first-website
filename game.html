@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			*{
+				margin: 0;
+				padding: 0;
+			}
+			body{
+				background-image: url(img/mobg6.jpg);
+				background-size: cover;
+				font-family: "幼圆";
+				z-index: -1;
+			}
+			#bt{
+					animation: music 2s linear infinite;
+					animation: bt 0.9s linear infinite;
+					position: fixed;
+					right: 17px;
+					width: 30px;
+				}	
+			@keyframes music {
+				0% {
+					transform: rotate(0deg);
+				}
+						
+				100% {
+					transform: rotate(360deg);
+				}}	
+				@keyframes bt{
+					0% {
+						transform: scale(0.7);
+						top: 40px;
+					}
+					50%{
+						top: 15px;
+					}
+					65%{
+						transform: scale(1.2);
+						top: 10px;
+					}	
+					70%{
+						top: 35px;
+					}	
+					100% {
+						transform: scale(0.7);
+						top: 40px;
+					}
+				}
+				
+				
+				.water{
+					width: 352px;
+					height: 620px;
+					left: 12px;
+					z-index: 1;
+					position: absolute;
+					animation: water linear 3s both;	
+					/* top: 700px; */
+					/* overflow: hidden; */
+				}
+				@keyframes water{
+					0%{
+						opacity: 0;
+						top: 650px;
+					}
+					80%{
+						opacity: 1;
+						top: -90px;
+					}
+					100%{
+						opacity: 0;
+						top: -50px;
+						z-index: -1;
+					}
+				}
+				
+				.get{
+					margin-left:10px;
+					margin-top:100px;
+				}
+				.lose,.total{
+					margin-left:10px;
+					margin-top:20px;
+				}
+				.box{
+					animation: div 5s;
+				}
+				@keyframes div{
+					0%{
+						opacity: 0;
+					}
+					60%{
+						opacity: 0;
+					}
+					100%{
+						opacity: 1;
+					}
+				}
+				body .msg {
+					position: fixed;
+					margin: 20px;
+					top: 50px;
+					left: 70px;
+					text-align: center;
+				}
+				body .msg .startBtn {
+				  height: 40px;
+				  width: 200px;
+				  padding: 5px;
+				  margin: 5px;
+				  color: aliceblue;
+				  background-color: #76a3cd;
+				  border-radius: 5px;
+				  border: 4px solid #85cfff;
+				}
+				body .page {
+				  position:fixed;
+				  left:95px;
+				  width: 260px;
+				}
+				body .page .score {
+					position: fixed;
+					left: 10px;
+					top: 270px;
+				  width: 80px;
+				  border-right: 10px solid #9cc8f1;
+				}
+				body .page .main {
+				  /* flex: 1; */
+				  overflow: hidden;
+				  /* position: relative; */
+				}
+				body .page .main .img {
+				  height: 50px;
+				  width: 50px;
+				  position: absolute;
+				}
+				body .page .main .lower {
+				  animation: lower 5s linear 0s 1 normal forwards;
+				}
+				body .page .main .shake {
+				  animation: shake 0.3s ease-in-out 0s 1 normal forwards;
+				}
+				body .page .main .stopLower {
+				  animation-play-state: paused;
+				}
+				@keyframes lower {
+				  100% {
+				    transform: translateY(600px);
+				  }
+				}
+				@keyframes shake {
+				  0% {
+				    transform: translate(0%, 0%);
+				  }
+				  25% {
+					transform: scale(1.5);
+				    transform: translate(50%, 25%);
+				  }
+				  75% {
+				    transform: translate(-50%, 55%);
+				  }
+				  100% {
+				    transform: translate(0, 100%);
+					opacity: 0;
+				  }
+				}
+		</style>
+	</head>
+	<body>
+		<a href="direct.html"><img src="img/return1.png" style="width: 20px; position: absolute;top:12px; left: 20px; animation:none;"></a>
+		<img src="img/bbsoup1.png" class="water" alt="">	
+		<div style="display: block;position: fixed;top: 2%;" id="yy">
+			<img src="img/music.png" alt="" id="bt" style="width: 12%;">
+			<audio src="css/music2.mp3" id="myaudio" controls="controls" autoplay="true"hidden="true"></audio>
+		</div>
+		
+		
+		<div class="box">
+		<div class="msg">
+		    <h1>戳泡泡</h1>
+		    <p>戳中泡泡即可得分！</p>
+		    <button class="startBtn" id="startBtn">准备好啦！</button>
+		</div>	
+					
+		<div class="page">
+		    <div class="score">
+		        <p class="get"></p>
+		        <p class="lose"></p>
+		        <p class="total"></p>
+		    </div>
+
+		    <div class="main" id="main"></div>
+		</div>
+		</div>
+
+		
+		
+		<script>
+			var bt = document.getElementById('bt');
+			var audio = document.getElementById('myaudio');
+			var tag = true;
+			document.addEventListener('DOMContentLoaded',function(){
+				function audioAutoPlay(){
+					audio.play();
+					document.addEventListener("weixinJSBridgeReady",function(){
+						audio.play();
+					},false);
+				}
+				audioAutoPlay();
+			})					
+							
+			setTimeout(function() {
+				audio.play();
+			}, 0);
+			bt.onclick = function() {
+				if (tag) {
+					bt.src = 'img/music.png';
+					audio.play();
+					tag = false;
+					bt.style.webkitAnimationPlayState = "running";
+					
+				} else {
+					bt.src = 'img/music.png';
+					audio.pause();
+					tag = true;
+					bt.style.webkitAnimationPlayState = "paused";
+				}
+			}
+			
+			
+				function debounce(fn, delay = 500) {
+				    let timer = null;
+				    return function (...args) {
+				        if (timer) {
+				            clearTimeout(timer);
+				        }
+				        timer.setTimeout(() => {
+				            fn.apply(null, args);
+				        }, delay);
+				    }
+				}
+				
+				let pic = ["img/bb5.1.png", "img/bb5.3.png", "img/bb4.png"];
+				let get = 0;
+				let lose = 0;
+				let isStart = true;
+				let count = (function () {
+				    let i = 0;
+				    return function () {
+				        return ++i;
+				    }
+				})();
+				function paused() {
+				    document.querySelector(".startBtn").textContent = "游戏结束啦";
+				    let main = document.querySelector("div.main");
+				    isStart = false;
+				    Array.from(main.children).forEach(item => item.style.display = 'none')
+				}
+
+				function refresh() {
+				    document.querySelector(".get").textContent = `得分：${get}`;
+				    document.querySelector(".lose").textContent = `失分：${-lose}`;
+				    document.querySelector(".total").textContent = `总分：${get - lose}`;
+				}
+				
+
+				function start() {
+				    let btn = document.querySelector(".startBtn");
+				    btn.textContent = "游戏开始啦,点我停止..";
+				    btn.addEventListener("click", start, false);
+				    btn.addEventListener("click", paused, false);
+				
+				    function add() {
+				        let main = document.querySelector("div.main");
+				        let img = document.createElement("img");
+				
+				        img.id = `img${count()}`;
+				        let idx = Math.floor(Math.random() * pic.length)
+				        img.src = pic[idx];
+				        img.style.setProperty('left', `${Math.floor(Math.random() * 3) * 100}px`);
+				        img.classList.add('img');
+				        img.classList.add('lower');
+				
+				        main.appendChild(img);
+				
+				        // 落到底消失，下落5s,抖动0.3s,确认是落到底
+				        let timer = setTimeout(() => {
+				            // console.log(img.id);
+				            let node = document.getElementById(img.id);
+				            if (node) main.removeChild(node);
+				            if (isStart) lose++, refresh(), add();
+				        }, 5330);
+				
+				        img.addEventListener("click", function (e) {
+				            let node = e.currentTarget;
+				            get++;
+				            refresh();
+				            bounce(node).then(_ => {
+				                main.removeChild(node);
+				                if (timer) clearTimeout(timer);
+				                if (isStart) add();
+				            })
+				        })
+				    }
+				
+				    add();
+				}
+				
+
+				function bounce(node) {
+				    return new Promise(resolve => {
+				        node.classList.add("stopLower");
+				        let father = document.getElementById("main").getBoundingClientRect().y;
+				        let top = node.getBoundingClientRect().y - father;
+				        node.classList.remove("lower");
+				        node.classList.remove("stopLower");
+				
+				        node.style.top = `${top}px`;
+				
+				        node.classList.add("shake");
+				        setTimeout(() => {
+				            resolve();
+				        }, 400);
+				    })
+				}
+				
+				window.onload = function () {
+				    // console.log('onload');
+				    refresh();
+				    document.querySelector(".startBtn").addEventListener("click", start, false);
+				    window.onunload = function () {
+				    }
+				    window.onbeforeunload = function () {
+				    }
+				}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<title>海洋知识科普-林若莲</title>
+		<style>
+			body{
+				background: url(img/mobg7.jpg);
+				background-size: cover;
+			}
+			.thank{
+				margin:30px;
+				animation: thank 2s 1s;
+			}
+			.pic{
+				animation: pic 2s both;
+				width: 374px;
+				position: fixed;
+				left: 0;
+				top: 0;
+			}
+			@keyframes pic{
+				0%{
+					opacity: 1;
+				}
+				80%{
+					opacity: 1;
+				}
+				100%{
+					opacity: 0;
+				}
+			}
+			h1{
+				text-align: center;
+				font-size: 60px;
+				font-family: "华文彩云";
+				color: #334274;
+			}
+			.p1{
+				position:fixed;
+				top:40px;
+				animation: p1 0.6s both;
+			}
+			.p2{
+				position:fixed;
+				top:120px;
+				animation: p2 0.8s both 0.5s;
+			}
+			@keyframes p1{
+				from{top: -100px;opacity: 0;}
+				to{top:40px;opacity: 1;}
+			}
+			@keyframes p2{
+				from{top:500px;opacity: 0;}
+				to{top:120px;opacity: 1;}
+			}
+			.name{
+				position: fixed;
+				top: 240px;
+				right: 40px;
+				text-align: right;
+			}
+			h4{
+				opacity: 0;
+				font-family: "幼圆";
+				color: #334274;
+				animation: name 1.5s both 2s;
+			}
+			@keyframes name{
+				from{opacity: 0;}
+				to{opacity: 1;}
+			}
+			
+		</style>
+	</head>
+	<body>
+		<audio src="css/end.mp3" hidden="true" autoplay="false"></audio>
+		<img src="img/mobg6.jpg" class="pic" alt="">
+		<div class="thank">
+			<h1 class="p1">感谢</h1>
+            <h1 class="p2">你的观看</h1>
+			<div class="name"><h4 class="n1">作者</h4>
+			<h4 class="n2">林若莲</h4></div>
+		</div>
+	</body>
+</html>
